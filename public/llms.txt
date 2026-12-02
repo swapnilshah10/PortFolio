@@ -11,7 +11,8 @@
 ## Projects
 - [Atom Reaction](https://atomreaction.silentkillerop.me): realtime multiplayer chain-reaction game (FastAPI, WebSockets, React, Postgres)
 - [Atom Reaction source](https://github.com/swapnilshah10/atomReaction): game repository
-- [Dice Chess](https://dicechess.silentkillerop.me): chess variant where dice pick the piece
+- [Dice Chess](https://dice.silentkillerop.me): chess variant where dice pick the piece; free online play with friends via invite link, with rules, strategy and odds guides
+- [Dice Chess source](https://github.com/swapnilshah10/dice-chess): game and WebSocket server repository
 - [Ultimate Tic-Tac-Toe](https://ultimatetictactoe.silentkillerop.me): nine-board strategy game
 - [SilentKillerOp](https://silentkillerop.me): URL shortener and media hub
 

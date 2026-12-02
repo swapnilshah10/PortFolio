@@ -442,12 +442,12 @@ export const games = [
   {
     title: 'Dice Chess',
     tagline: 'Chess where the dice pick your piece',
-    blurb: 'A self-built browser chess variant: roll the dice, move the piece it names. Quick games, constant surprises.',
-    url: 'https://dicechess.silentkillerop.me',
-    embed: 'https://dicechess.silentkillerop.me',
-    stack: ['JavaScript', 'Canvas'],
+    blurb: 'A self-built browser chess variant: roll the dice, move the piece it names. Play on one screen or send a friend an invite link for a live online game on my own WebSocket server.',
+    url: 'https://dice.silentkillerop.me',
+    embed: 'https://dice.silentkillerop.me',
+    stack: ['Next.js', 'TypeScript', 'WebSockets', 'Node'],
     genre: 'Board · Chess variant',
-    players: '1-2',
+    players: '1-2 (online)',
   },
   {
     title: 'Ultimate Tic-Tac-Toe',
