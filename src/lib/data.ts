@@ -229,7 +229,7 @@ export const projects = [
       'Django + Gunicorn backend serving shortened-link redirects behind an Nginx reverse proxy and Cloudflare Tunnel.',
       'Next.js 16 (React 19, App Router) frontend with ISR-cached playlist pages, migrated from self-hosted to Vercel.',
       'Custom domain split across Vercel (frontend) and the home-server tunnel (API) via Cloudflare CNAME flattening at the apex.',
-      'Embeds two self-built browser games (Dice Chess, Ultimate Tic-Tac-Toe) in a Games menu.'
+      'Links to four self-built browser games (Atom Reaction, Dice Chess, Wordle, Ultimate Tic-Tac-Toe) from a Games menu.'
     ],
     category: 'Full-Stack · Next.js · Self-Hosted',
     accent: '#ffffff',
@@ -277,6 +277,44 @@ export const projects = [
     accentDim: 'rgba(255,255,255,0.05)',
     github: 'https://github.com/swapnilshah10/atomReaction',
     icon: '⚛️',
+  },
+  {
+    title: 'Dice Chess — Online Chess Variant + Classic Chess',
+    description: 'A chess variant where the dice pick which piece you may move, with invite-a-friend online play, a full-rules classic chess mode, time controls, takebacks and move history — plus 22 guide pages, all served from my own hardened server.',
+    tech: ['Next.js', 'TypeScript', 'WebSockets', 'Node.js', 'Docker', 'Cloudflare Tunnel'],
+    highlights: [
+      'Authoritative WebSocket server rolls the dice and validates every move with the same shared rules module as the client; rooms rejoin by token and rematches swap colours.',
+      'Second mode with full classic chess rules (castling, en passant, promotion), verified with perft node counts; 7 time-control presets with server-held clocks and flag-fall.',
+      'Takeback requests with accept/decline, a clickable move list with keyboard replay, and a mobile bottom dock that keeps the dice and Roll button on screen.',
+      'Runs as a distroless, read-only, no-egress container (cap-drop ALL, 300 MB cap); Trivy-scanned. SEO: 22 guide pages, JSON-LD, Lighthouse 100 on accessibility, best practices and SEO.'
+    ],
+    category: 'Games · Realtime · Full-Stack',
+    group: 'web',
+    featured: true,
+    link: 'https://dicechess.silentkillerop.me',
+    accent: '#ffffff',
+    accentDim: 'rgba(255,255,255,0.05)',
+    github: 'https://github.com/swapnilshah10/dice-chess',
+    icon: '🎲',
+  },
+  {
+    title: 'Wordle-Style Word Game',
+    description: 'An original daily word game with an Unlimited mode, where the server owns the answer and all scoring so the solution never reaches the browser. Runs on demand with zero idle memory.',
+    tech: ['React', 'TypeScript', 'Vite', 'Express', 'Playwright', 'Docker'],
+    highlights: [
+      'Server-side validation and scoring: the answer is never sent to the client; games are bound to a per-player id, so another player gets a 404 on your game.',
+      'Daily and Unlimited modes; Unlimited picks a random word avoiding your last 100 and reveals the answer only after a win or six misses.',
+      'On-demand container behind a systemd socket proxy: no process runs when nobody is playing, cold start about 1 s, 128 MB cap, read-only rootfs, all capabilities dropped.',
+      'Vitest unit and route tests plus Playwright browser journeys; per-IP rate limits, strict CSP, light/dark themes with flip and shake animations.'
+    ],
+    category: 'Games · Full-Stack · Self-Hosted',
+    group: 'web',
+    featured: false,
+    link: 'https://wordle.silentkillerop.me',
+    accent: '#ffffff',
+    accentDim: 'rgba(255,255,255,0.05)',
+    github: '',
+    icon: '🟩',
   },
   {
     title: 'Crash-Resumable Order Management System',
@@ -403,7 +441,7 @@ export const faqs = [
   { q: 'What does Swapnil Shah work on at JM Financial?', a: 'Trading APIs, a developer-portal OAuth flow, Redis and Bucket4j rate limiting, and performance work that cut the app-init API from 800 ms to 60-70 ms. He also owns the BondsKart product.' },
   { q: 'Which technologies does Swapnil Shah use?', a: 'Java, Spring Boot, Kafka, Redis, MySQL and PostgreSQL professionally; Go, Rust, Python and TypeScript in side projects; Docker, GCP, Grafana, Prometheus and Loki for delivery and observability.' },
   { q: 'What side projects has Swapnil Shah built?', a: 'Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
-  { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess and Ultimate Tic-Tac-Toe. All are live and playable in the browser from the Arcade section of this portfolio.' },
+  { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess (online dice-driven chess variant plus classic chess), a Wordle-style daily word game and Ultimate Tic-Tac-Toe. All are live and playable in the browser; the Arcade section of this portfolio has them.' },
   { q: 'Is Swapnil Shah open to new roles?', a: 'Yes. He is looking for backend and fintech engineering roles. Email shah.swapnil@proton.me or connect on LinkedIn; the résumé PDF is on this page.' },
 ];
 
@@ -442,12 +480,22 @@ export const games = [
   {
     title: 'Dice Chess',
     tagline: 'Chess where the dice pick your piece',
-    blurb: 'A self-built browser chess variant: roll the dice, move the piece it names. Play on one screen or send a friend an invite link for a live online game on my own WebSocket server.',
+    blurb: 'Roll the dice, move the piece it names. Play on one screen or send a friend an invite link for a live game, switch to classic chess, pick a time control, and ask for a takeback. Runs on my own WebSocket server.',
     url: 'https://dicechess.silentkillerop.me',
     embed: 'https://dicechess.silentkillerop.me',
     stack: ['Next.js', 'TypeScript', 'WebSockets', 'Node'],
     genre: 'Board · Chess variant',
     players: '1-2 (online)',
+  },
+  {
+    title: 'Wordle',
+    tagline: 'Six tries to find the word',
+    blurb: 'A daily word puzzle plus an Unlimited mode. The server holds the answer and scores each guess, so it cannot be peeked at. Light and dark themes, works on mobile.',
+    url: 'https://wordle.silentkillerop.me',
+    embed: '',
+    stack: ['React', 'TypeScript', 'Express', 'Docker'],
+    genre: 'Word · Puzzle',
+    players: '1',
   },
   {
     title: 'Ultimate Tic-Tac-Toe',
