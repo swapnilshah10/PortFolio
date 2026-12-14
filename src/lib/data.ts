@@ -1,4 +1,5 @@
 export const personalInfo = {
+  resume: 'https://drive.google.com/file/d/1zwaDep-zD_V23OANS23sFnKcY0QuImDc/view?usp=drivesdk',
   name: 'Swapnil Shah',
   role: 'Backend Developer',
   tagline: 'Building high-throughput systems that scale to 500K+ users',

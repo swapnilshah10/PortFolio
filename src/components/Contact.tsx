@@ -24,7 +24,7 @@ export default function Contact() {
           <p className="mt-6 text-lg text-slate-400 max-w-xl mx-auto">Looking for backend and fintech roles where throughput, correctness and observability matter. I reply within a day.</p>
           <div className="mt-9 flex justify-center gap-3 flex-wrap">
             <a className="btn-primary" href={`mailto:${personalInfo.email}?subject=Opportunity%20for%20Swapnil%20Shah`}>Say hello <ArrowUpRight size={16} /></a>
-            <a className="btn-ghost" href="/Swapnil_Shah_Backend_Developer_v2.pdf" download>Download résumé</a>
+            <a className="btn-ghost" href={personalInfo.resume} target="_blank" rel="noopener noreferrer">View résumé</a>
           </div>
         </Reveal>
         <div className="mt-16 grid sm:grid-cols-2 gap-4 text-left">

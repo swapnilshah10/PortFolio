@@ -1,5 +1,6 @@
 'use client';
 
+import { personalInfo } from '@/lib/data';
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Command, Download, Gamepad2 } from 'lucide-react';
@@ -49,7 +50,7 @@ export default function Navbar() {
           className={`ml-1 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors cursor-pointer ${game ? 'border-lime-400/60 text-lime-300 bg-lime-400/10' : 'border-white/10 text-slate-300 hover:text-white hover:border-white/25'}`}>
           <Gamepad2 size={14} /> <span className="hidden sm:inline">{game ? 'Game ON' : 'Game mode'}</span>
         </button>
-        <a href="/Swapnil_Shah_Backend_Developer_v2.pdf" download
+        <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer"
           className="ml-1 flex items-center gap-1.5 rounded-full bg-lime-400 text-surface-0 px-3.5 py-1.5 text-[13px] font-semibold hover:bg-lime-300 transition-colors cursor-pointer">
           <Download size={13} /> Résumé
         </a>

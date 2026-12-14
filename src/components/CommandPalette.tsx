@@ -21,7 +21,7 @@ export default function CommandPalette() {
     ...['about', 'skills', 'experience', 'projects', 'arcade', 'education', 'contact'].map(s => ({ label: `Go to ${s}`, hint: 'Section', icon: Hash, run: go(s) })),
     ...projects.map(p => ({ label: p.title, hint: 'Project', icon: Rocket, run: go('projects') })),
     { label: 'Toggle game theme', hint: 'Theme', icon: Gamepad2, run: () => window.dispatchEvent(new Event('toggle-theme')) },
-    { label: 'Download résumé', hint: 'PDF', icon: FileText, run: open('/Swapnil_Shah_Backend_Developer_v2.pdf') },
+    { label: 'View résumé', hint: 'PDF', icon: FileText, run: open(personalInfo.resume) },
     { label: 'GitHub', hint: 'Link', icon: Github, run: open(personalInfo.github) },
     { label: 'LinkedIn', hint: 'Link', icon: Linkedin, run: open(personalInfo.linkedin) },
     { label: 'Send an email', hint: personalInfo.email, icon: Mail, run: () => { window.location.href = `mailto:${personalInfo.email}`; } },
