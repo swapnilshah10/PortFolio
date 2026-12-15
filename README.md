@@ -59,3 +59,5 @@ src/
 ## Updating Content
 
 All text content lives in `src/lib/data.ts`. Edit that file to update skills, projects, experience, or contact details — no need to touch any component files.
+
+More games by the same author: [Dice Chess](https://dicechess.silentkillerop.me), chess where three dice pick your piece (free, play a friend online).
