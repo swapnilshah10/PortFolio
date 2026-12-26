@@ -318,6 +318,25 @@ export const projects = [
     icon: '🟩',
   },
   {
+    title: 'Aura: Personal AI Diary',
+    description: 'A diary web app with one entry per day, where a self-hosted AI model scores, summarises and tracks the mood of each day.',
+    tech: ['Next.js', 'React', 'TypeScript', 'SQLite', 'Prisma', 'Whisper', 'Docker'],
+    highlights: [
+      'A self-hosted language model fixes grammar, writes a 2-sentence summary, scores each day 0-100 and rates 8 moods; the original text is kept.',
+      'Year heatmap, weekly and monthly mood trends, streaks, search, a weekly recap and JSON or Markdown export.',
+      'Installable PWA with nightly push reminders and voice entry transcribed on the server; recordings are deleted at once.',
+      'Runs in a hardened container: no shell, read-only, non-root, egress firewall.'
+    ],
+    category: 'AI · Full-Stack · Self-Hosted',
+    group: 'web',
+    featured: false,
+    link: 'https://aura.silentkillerop.me',
+    accent: '#ffffff',
+    accentDim: 'rgba(255,255,255,0.05)',
+    github: '',
+    icon: '📔',
+  },
+  {
     title: 'Crash-Resumable Order Management System',
     description: 'A strategy-agnostic OMS that routes orders through a Kotak Neo trading desk, with a journaled state machine so a crash or restart never loses or duplicates an order.',
     tech: ['Python', 'Flask', 'SQLite (WAL)', 'systemd', 'Unix sockets', 'Kotak Neo API'],
@@ -441,7 +460,7 @@ export const faqs = [
   { q: 'Who is Swapnil Shah?', a: 'Swapnil Shah is a Backend Developer based in Mumbai, India, working at JM Financial on the BlinkX trading platform. He builds Spring Boot microservices and high-throughput APIs serving 500K+ daily active users.' },
   { q: 'What does Swapnil Shah work on at JM Financial?', a: 'Trading APIs, a developer-portal OAuth flow, Redis and Bucket4j rate limiting, and performance work that cut the app-init API from 800 ms to 60-70 ms. He also owns the BondsKart product.' },
   { q: 'Which technologies does Swapnil Shah use?', a: 'Java, Spring Boot, Kafka, Redis, MySQL and PostgreSQL professionally; Go, Rust, Python and TypeScript in side projects; Docker, GCP, Grafana, Prometheus and Loki for delivery and observability.' },
-  { q: 'What side projects has Swapnil Shah built?', a: 'Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
+  { q: 'What side projects has Swapnil Shah built?', a: 'Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, Aura (a personal AI diary), a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
   { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess (online dice-driven chess variant plus classic chess), a Wordle-style daily word game and Ultimate Tic-Tac-Toe. All are live and playable in the browser; the Arcade section of this portfolio has them.' },
   { q: 'Is Swapnil Shah open to new roles?', a: 'Yes. He is looking for backend and fintech engineering roles. Email shah.swapnil@proton.me or connect on LinkedIn; the résumé PDF is on this page.' },
 ];
