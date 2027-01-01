@@ -55,7 +55,7 @@ export default function Arcade() {
   return (
     <section id="arcade" className="relative py-28 bg-surface-1/60 border-y border-white/[0.05]">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHead label="arcade" title={<>Games I built — <span className="gradient-text">play them here</span>.</>} sub="Three self-built games, all live. Play inside the page, or open each one full screen." />
+        <SectionHead label="arcade" title={<>Games I built — <span className="gradient-text">play them here</span>.</>} sub="Five self-built games, all live. Play inside the page, or open each one full screen." />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {games.map((g, i) => <Cabinet key={g.title} g={g} i={i} />)}
         </div>

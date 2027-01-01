@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     'Swapnil Shah is a Backend Developer in Mumbai at JM Financial (BlinkX), building Spring Boot microservices for 500K+ daily users. Portfolio, projects and résumé: Java, Go, Rust, Redis, Kafka, GCP, trading infrastructure.',
   keywords: [
     'Swapnil Shah games',
+    'Trap Ludo',
     'Swapnil Shah game developer',
     'Swapnil Shah Mumbai',
     'Swapnil Shah backend engineer',

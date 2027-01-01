@@ -230,7 +230,7 @@ export const projects = [
       'Django + Gunicorn backend serving shortened-link redirects behind an Nginx reverse proxy and Cloudflare Tunnel.',
       'Next.js 16 (React 19, App Router) frontend with ISR-cached playlist pages, migrated from self-hosted to Vercel.',
       'Custom domain split across Vercel (frontend) and the home-server tunnel (API) via Cloudflare CNAME flattening at the apex.',
-      'Links to four self-built browser games (Atom Reaction, Dice Chess, Wordle, Ultimate Tic-Tac-Toe) from a Games menu.'
+      'Links to five self-built browser games (Atom Reaction, Dice Chess, Trap Ludo, Wordle, Ultimate Tic-Tac-Toe) from a Games menu.'
     ],
     category: 'Full-Stack · Next.js · Self-Hosted',
     accent: '#ffffff',
@@ -297,6 +297,25 @@ export const projects = [
     accentDim: 'rgba(255,255,255,0.05)',
     github: 'https://github.com/swapnilshah10/dice-chess',
     icon: '🎲',
+  },
+  {
+    title: 'Trap Ludo: Ludo with Snakes and Hidden Traps',
+    description: 'An online Ludo game for 2 to 4 players with snakes and ladders on the track and one hidden trap per player. The Rust server decides every move, so nobody can read where the traps are.',
+    tech: ['Rust', 'axum', 'WebSockets', 'React', 'TypeScript', 'PostgreSQL', 'WebAssembly', 'Docker'],
+    highlights: [
+      'Server-authoritative play: a hidden trap is never sent to any client, not even its owner, until it fires.',
+      'Play by room link with chat, pass and play on one phone, against bots, or a daily solo board with a streak.',
+      'The same Rust engine and bots are compiled to WebAssembly, so games against the computer work offline in an installable PWA.',
+      'Optional Google sign-in for history and stats, light and dark themes, and English, Hindi, Marathi and Gujarati.'
+    ],
+    category: 'Games · Rust · Full-Stack',
+    group: 'web',
+    featured: false,
+    link: 'https://ludo.silentkillerop.me',
+    accent: '#ffffff',
+    accentDim: 'rgba(255,255,255,0.05)',
+    github: '',
+    icon: '🪤',
   },
   {
     title: 'Wordle-Style Word Game',
@@ -461,7 +480,7 @@ export const faqs = [
   { q: 'What does Swapnil Shah work on at JM Financial?', a: 'Trading APIs, a developer-portal OAuth flow, Redis and Bucket4j rate limiting, and performance work that cut the app-init API from 800 ms to 60-70 ms. He also owns the BondsKart product.' },
   { q: 'Which technologies does Swapnil Shah use?', a: 'Java, Spring Boot, Kafka, Redis, MySQL and PostgreSQL professionally; Go, Rust, Python and TypeScript in side projects; Docker, GCP, Grafana, Prometheus and Loki for delivery and observability.' },
   { q: 'What side projects has Swapnil Shah built?', a: 'Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, Aura (a personal AI diary), a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
-  { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess (online dice-driven chess variant plus classic chess), a Wordle-style daily word game and Ultimate Tic-Tac-Toe. All are live and playable in the browser; the Arcade section of this portfolio has them.' },
+  { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess (online dice-driven chess variant plus classic chess), Trap Ludo (online Ludo with snakes and hidden traps), a Wordle-style daily word game and Ultimate Tic-Tac-Toe. All are live and playable in the browser; the Arcade section of this portfolio has them.' },
   { q: 'Is Swapnil Shah open to new roles?', a: 'Yes. He is looking for backend and fintech engineering roles. Email shah.swapnil@proton.me or connect on LinkedIn; the résumé PDF is on this page.' },
 ];
 
@@ -506,6 +525,16 @@ export const games = [
     stack: ['Next.js', 'TypeScript', 'WebSockets', 'Node'],
     genre: 'Board · Chess variant',
     players: '1-2 (online)',
+  },
+  {
+    title: 'Trap Ludo',
+    tagline: 'Snakes you can see, traps you can\'t',
+    blurb: 'Ludo for 2 to 4 players with snakes, ladders and one hidden trap each. Play friends by link, pass one phone around, take on bots or try the daily board.',
+    url: 'https://ludo.silentkillerop.me',
+    embed: '',
+    stack: ['Rust', 'WebSockets', 'React', 'Postgres'],
+    genre: 'Board · Multiplayer',
+    players: '1-4',
   },
   {
     title: 'Wordle',
