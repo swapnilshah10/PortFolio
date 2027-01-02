@@ -147,6 +147,25 @@ export const projects = [
     icon: '⚡',
   },
   {
+    title: 'Break My Exchange: Fault-Tolerant Stock Exchange',
+    description: 'A live stock exchange replicated across three nodes that visitors are invited to break: kill the leader mid-trade, watch the others elect a new one, and check that no confirmed order was lost.',
+    tech: ['Rust', 'Raft', 'Tokio', 'WebSockets', 'React', 'Three.js', 'systemd'],
+    highlights: [
+      'The kill button sends a real SIGKILL to the leader process; trading resumed in 713-768 ms in tests on the live server.',
+      'An order is confirmed only after two of three nodes have it on disk, in a write-ahead log I wrote with CRC checks and group commit. An audit then checks every confirmed order against that log.',
+      'Deterministic price-time matching engine: a rewind slider replays the log to an earlier moment and proves the rebuilt market matches with a SHA-256 state hash.',
+      'Sustained about 10,000 orders per second with a 4.4 ms median on a 2-vCPU ARM server; the whole stack starts on the first visit and stops about 2 minutes after the last visitor leaves.'
+    ],
+    category: 'Distributed Systems · Rust · Fintech',
+    accent: '#ffffff',
+    accentDim: 'rgba(255,255,255,0.05)',
+    github: '',
+    group: 'infra',
+    featured: true,
+    link: 'https://breakmyexchange.silentkillerop.me',
+    icon: '💥',
+  },
+  {
     title: 'Traders Diary',
     description: 'Automated trading journal that integrates Trading APIs to auto-sync closed positions, compute analytics, and deliver real-time Telegram alerts.',
     tech: ['Python', 'Flask', 'Trading APIs', 'SQLite', 'APScheduler', 'Telegram Bot', 'Tailwind CSS'],
@@ -479,7 +498,7 @@ export const faqs = [
   { q: 'Who is Swapnil Shah?', a: 'Swapnil Shah is a Backend Developer based in Mumbai, India, working at JM Financial on the BlinkX trading platform. He builds Spring Boot microservices and high-throughput APIs serving 500K+ daily active users.' },
   { q: 'What does Swapnil Shah work on at JM Financial?', a: 'Trading APIs, a developer-portal OAuth flow, Redis and Bucket4j rate limiting, and performance work that cut the app-init API from 800 ms to 60-70 ms. He also owns the BondsKart product.' },
   { q: 'Which technologies does Swapnil Shah use?', a: 'Java, Spring Boot, Kafka, Redis, MySQL and PostgreSQL professionally; Go, Rust, Python and TypeScript in side projects; Docker, GCP, Grafana, Prometheus and Loki for delivery and observability.' },
-  { q: 'What side projects has Swapnil Shah built?', a: 'Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, Aura (a personal AI diary), a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
+  { q: 'What side projects has Swapnil Shah built?', a: 'Break My Exchange (a Raft-replicated stock exchange in Rust that visitors can try to break), Atom Reaction (a realtime multiplayer game), a crash-resumable order management system, Aura (a personal AI diary), a shared market-data feed with a Rust quote store, a strategy research lab, and a self-hosted homelab behind Cloudflare Tunnel.' },
   { q: 'Which games has Swapnil Shah built?', a: 'Atom Reaction (realtime multiplayer chain-reaction game), Dice Chess (online dice-driven chess variant plus classic chess), Trap Ludo (online Ludo with snakes and hidden traps), a Wordle-style daily word game and Ultimate Tic-Tac-Toe. All are live and playable in the browser; the Arcade section of this portfolio has them.' },
   { q: 'Is Swapnil Shah open to new roles?', a: 'Yes. He is looking for backend and fintech engineering roles. Email shah.swapnil@proton.me or connect on LinkedIn; the résumé PDF is on this page.' },
 ];

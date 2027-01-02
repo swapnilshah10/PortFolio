@@ -9,6 +9,7 @@
 - [LinkedIn](https://linkedin.com/in/Swapnil-Shah9671): professional profile
 
 ## Projects
+- [Break My Exchange](https://breakmyexchange.silentkillerop.me): live stock exchange replicated across three nodes; visitors kill the leader and check that no confirmed order is lost (Rust, Raft, WebSockets, React, Three.js)
 - [Atom Reaction](https://atomreaction.silentkillerop.me): realtime multiplayer chain-reaction game (FastAPI, WebSockets, React, Postgres)
 - [Atom Reaction source](https://github.com/swapnilshah10/atomReaction): game repository
 - [Dice Chess](https://dicechess.silentkillerop.me): chess variant where dice pick the piece; free online play with friends via invite link, classic chess mode, time controls, takebacks, plus rules, strategy and odds guides
