@@ -13,7 +13,7 @@
 - [Atom Reaction source](https://github.com/swapnilshah10/atomReaction): game repository
 - [Dice Chess](https://dicechess.silentkillerop.me): chess variant where dice pick the piece; free online play with friends via invite link, classic chess mode, time controls, takebacks, plus rules, strategy and odds guides
 - [Dice Chess source](https://github.com/swapnilshah10/dice-chess): game and WebSocket server repository
-- [Trap Ludo](https://ludo.silentkillerop.me): online Ludo for 2 to 4 players with snakes, ladders and hidden traps (Rust, WebSockets, React, Postgres)
+- [Trap Ludo](https://trapludo.in): online Ludo for 2 to 4 players with snakes, ladders and hidden traps (Rust, WebSockets, React, Postgres)
 - [Wordle](https://wordle.silentkillerop.me): daily and unlimited word puzzle with a server-side answer (React, Express, Docker)
 - [Ultimate Tic-Tac-Toe](https://ultimatetictactoe.silentkillerop.me): nine-board strategy game
 - [Aura](https://aura.silentkillerop.me): personal AI diary with daily scores, mood trends and voice entry (Next.js, SQLite, self-hosted model, Docker)
