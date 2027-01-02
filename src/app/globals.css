@@ -1,6 +1,88 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* inline: these point at variables that the theme and the fonts set further down the page */
+@theme inline {
+  --color-lime-300: rgb(var(--lime-300));
+  --color-lime-400: rgb(var(--lime-400));
+  --color-lime-500: rgb(var(--lime-500));
+
+  --color-surface-0: rgb(var(--s0));
+  --color-surface-1: rgb(var(--s1));
+  --color-surface-2: rgb(var(--s2));
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-game: var(--font-game), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+  --font-display: var(--font-display), var(--font-inter), sans-serif;
+  --font-pixel: var(--font-pixel), monospace;
+}
+
+@theme {
+  /* Tailwind 3 values of the palette colours in use, so the site keeps its look */
+  --color-amber-300: #fcd34d;
+  --color-cyan-300: #67e8f9;
+  --color-pink-400: #f472b6;
+  --color-red-400: #f87171;
+  --color-sky-400: #38bdf8;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-violet-400: #a78bfa;
+  --color-gray-200: #e5e7eb;
+
+  --color-brand-dark: #02040a;
+  --color-brand-accent: #22c55e;
+  --color-brand-sky: #38bdf8;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   --lime-300: 110 231 183; --lime-400: 52 211 153; --lime-500: 16 185 129;
@@ -173,3 +255,8 @@ html[data-theme='game'] .xp-fill { background: repeating-linear-gradient(90deg, 
 @keyframes blinkslow { 50% { opacity: .25; } }
 html[data-theme='game'] .bob { animation: bob 2.2s steps(4) infinite; }
 html[data-theme='game'] .press-start { animation: blinkslow 1.2s steps(1) infinite; }
+
+/* Tailwind 4 gives buttons the arrow cursor. This site used the hand. */
+@layer base {
+  button:not(:disabled), [role='button']:not([aria-disabled='true']) { cursor: pointer; }
+}

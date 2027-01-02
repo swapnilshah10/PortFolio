@@ -1,6 +1,7 @@
 'use client';
 
-import { Mail, Github, Linkedin, Phone, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin } from './brand-icons';
 import { personalInfo } from '@/lib/data';
 import { Reveal, Spot } from './ui';
 
@@ -18,7 +19,7 @@ export default function Contact() {
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <Reveal>
           <p className="section-label mb-5">/ contact</p>
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.02]">
+          <h2 className="text-5xl md:text-7xl md:leading-none font-semibold tracking-tight leading-[1.02]">
             Let’s build something <span className="gradient-text">fast and reliable</span>.
           </h2>
           <p className="mt-6 text-lg text-slate-400 max-w-xl mx-auto">Looking for backend and fintech roles where throughput, correctness and observability matter. I reply within a day.</p>

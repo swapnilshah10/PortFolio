@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useScroll, useTransform, animate, useReducedMotion } from 'motion/react';
-import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowDownRight, Mail, MapPin } from 'lucide-react';
+import { Github, Linkedin } from './brand-icons';
 import { heroStats, personalInfo, terminalLines } from '@/lib/data';
 import { scrollToId, useGame } from './Providers';
 
@@ -13,7 +14,7 @@ function Words({ text, delay = 0, className = '' }: { text: string; delay?: numb
     <span className={className}>
       <span className="sr-only">{text}</span>
       {text.split(' ').map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+        <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.12em] mb-[-0.12em]">
           <motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: delay + i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
             {w}&nbsp;
@@ -25,7 +26,6 @@ function Words({ text, delay = 0, className = '' }: { text: string; delay?: numb
 }
 
 function Rotator() {
-  const { game } = useGame();
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   useEffect(() => { if (reduce) return; const t = setInterval(() => setI(v => (v + 1) % ROLES.length), 2600); return () => clearInterval(t); }, [reduce]);
@@ -56,7 +56,7 @@ function Terminal() {
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce) { setShown(terminalLines.length); return; }
+    if (reduce) { const t = setTimeout(() => setShown(terminalLines.length)); return () => clearTimeout(t); }
     if (shown >= terminalLines.length) return;
     const line = terminalLines[shown];
     if (line.type === 'out') { const t = setTimeout(() => { setShown(s => s + 1); setTyped(''); }, 450); return () => clearTimeout(t); }
@@ -66,7 +66,7 @@ function Terminal() {
   }, [shown, typed, reduce]);
 
   return (
-    <div className="spot !rounded-2xl font-mono text-[13px] leading-relaxed shadow-2xl shadow-lime-500/5">
+    <div className="spot rounded-2xl! font-mono text-[13px] leading-relaxed shadow-2xl shadow-lime-500/5">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.07]">
         <i className="size-2.5 rounded-full bg-red-400/80" /><i className="size-2.5 rounded-full bg-amber-300/80" /><i className="size-2.5 rounded-full bg-lime-400/80" />
         <span className="ml-3 text-xs text-slate-400">swapnil@prod ~ zsh</span>
@@ -97,7 +97,7 @@ export default function Hero() {
     <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16">
       <div aria-hidden className="absolute inset-0 grid-bg" />
       <div aria-hidden className="aurora absolute inset-0">
-        <i className="w-[46vw] h-[46vw] -top-[12vw] left-[8vw] bg-[radial-gradient(closest-side,rgb(var(--aur1) / .5),transparent)]" />
+        <i className="w-[46vw] h-[46vw] top-[-12vw] left-[8vw] bg-[radial-gradient(closest-side,rgb(var(--aur1) / .5),transparent)]" />
         <i className="w-[38vw] h-[38vw] top-[8vw] right-[2vw] bg-[radial-gradient(closest-side,rgb(var(--aur2) / .42),transparent)] [animation-delay:-6s]" />
         <i className="w-[30vw] h-[30vw] top-[30vw] left-[40vw] bg-[radial-gradient(closest-side,rgb(var(--aur3) / .38),transparent)] [animation-delay:-11s]" />
       </div>
@@ -105,13 +105,13 @@ export default function Hero() {
       <motion.div style={{ y, opacity: fade }} className="relative mx-auto w-full max-w-6xl px-6 grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
         <div className="min-w-0">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-slate-300 mb-8">
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/3 px-3.5 py-1.5 text-xs text-slate-300 mb-8">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full rounded-full bg-lime-400 opacity-75 animate-ping" /><span className="relative inline-flex size-2 rounded-full bg-lime-400" /></span>
             {game ? 'Player 1 ready · open to backend & fintech roles' : 'Open to backend & fintech roles'}
             <span className="text-slate-400 flex items-center gap-1"><MapPin size={11} />Mumbai</span>
           </motion.div>
 
-          <h1 className={`${game ? 'text-[2.1rem] sm:text-5xl lg:text-[3.6rem]' : 'text-[2.3rem] sm:text-6xl lg:text-[4.2rem]'} font-semibold tracking-tight leading-[1.02]`}>
+          <h1 className={`${game ? 'text-[2.1rem] sm:text-5xl sm:leading-none lg:text-[3.6rem]' : 'text-[2.3rem] sm:text-6xl sm:leading-none lg:text-[4.2rem]'} font-semibold tracking-tight leading-[1.02]`}>
             <Words text="Swapnil Shah" />
             <br />
             <Words text="builds" delay={0.25} className="text-slate-400" />{' '}

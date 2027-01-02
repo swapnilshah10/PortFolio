@@ -30,14 +30,14 @@ export default function Experience() {
                   <p>{job.duration}</p>
                   <p className="flex items-center gap-1.5"><MapPin size={13} />{job.location}</p>
                 </div>
-                <ul className="mt-5 flex flex-wrap gap-1.5">{job.tech.map(t => <li key={t} className="chip !text-[11px]">{t}</li>)}</ul>
+                <ul className="mt-5 flex flex-wrap gap-1.5">{job.tech.map(t => <li key={t} className="chip text-[11px]!">{t}</li>)}</ul>
               </Spot>
             </Reveal>
           </aside>
 
           <div className="relative pl-8">
             <div aria-hidden className="absolute left-[7px] top-2 bottom-2 w-px bg-white/10" />
-            <motion.div aria-hidden style={{ scaleY: h }} className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-lime-400 to-sky-400" />
+            <motion.div aria-hidden style={{ scaleY: h }} className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-linear-to-b/srgb from-lime-400 to-sky-400" />
             <ol ref={list} className="space-y-5">
               {job.achievements.map((a, i) => (
                 <li key={a.metric} className="relative">

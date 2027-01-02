@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowUpRight, Github, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
+import { Github } from './brand-icons';
 import { projects } from '@/lib/data';
 import { Reveal, SectionHead, Spot } from './ui';
 import { useGame } from './Providers';
@@ -33,8 +34,8 @@ function Card({ p, n, onOpen }: { p: P; n: number; onOpen: () => void }) {
           <h3 className="text-xl font-semibold tracking-tight mb-2">{p.title}</h3>
           <p className="text-slate-400 text-[15px] leading-relaxed mb-5">{p.description}</p>
           <ul className="mt-auto flex flex-wrap gap-1.5">
-            {p.tech.slice(0, 5).map(t => <li key={t} className="chip !text-[11px]">{t}</li>)}
-            {p.tech.length > 5 && <li className="chip !text-[11px]">+{p.tech.length - 5}</li>}
+            {p.tech.slice(0, 5).map(t => <li key={t} className="chip text-[11px]!">{t}</li>)}
+            {p.tech.length > 5 && <li className="chip text-[11px]!">+{p.tech.length - 5}</li>}
           </ul>
         </button>
       </Spot>
@@ -52,7 +53,7 @@ function Modal({ p, onClose }: { p: P; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <motion.div className="fixed inset-0 z-[75] grid place-items-center p-4 bg-black/70 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-75 grid place-items-center p-4 bg-black/70 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div role="dialog" aria-modal="true" aria-label={p.title} layoutId={`card-${p.title}`} onClick={e => e.stopPropagation()}
         className="relative w-full max-w-2xl max-h-[88vh] overflow-auto border border-white/10 bg-surface-2 p-7 md:p-9 shadow-2xl">
         <button onClick={onClose} aria-label="Close" className="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 cursor-pointer"><X size={18} /></button>
@@ -84,7 +85,7 @@ export default function Projects() {
   const list = [...projects].sort((a, b) => (game ? Number(b.featured) - Number(a.featured) : 0)).filter(p => f === 'all' || p.group === f);
 
   return (
-    <section id="projects" className="relative py-28 bg-surface-1/60 border-y border-white/[0.05]">
+    <section id="projects" className="relative py-28 bg-surface-1/60 border-y border-white/5">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHead label={game ? 'level select' : 'projects'} title={game ? <>Pick a <span className="gradient-text">stage</span>.</> : <>Things I built, <span className="gradient-text">run and maintain</span>.</>} sub={`Day-job systems and the side projects that keep me honest. Tap ${game ? 'a stage' : 'any card'} for the engineering detail.`} />
         <Reveal>

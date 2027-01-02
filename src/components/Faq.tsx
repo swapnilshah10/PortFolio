@@ -6,10 +6,10 @@ import { Reveal, SectionHead } from './ui';
 
 export default function Faq() {
   return (
-    <section id="faq" className="relative py-28 bg-surface-1/60 border-t border-white/[0.05]">
+    <section id="faq" className="relative py-28 bg-surface-1/60 border-t border-white/5">
       <div className="mx-auto max-w-3xl px-6">
         <SectionHead label="faq" title={<>Who is <span className="gradient-text">Swapnil Shah</span>?</>} />
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div className="divide-y divide-white/8 border-y border-white/8">
           {faqs.map((f, i) => (
             <Reveal key={f.q} delay={i * 0.04}>
               <details className="group py-5">

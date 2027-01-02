@@ -47,8 +47,8 @@ export default function About() {
                 {player.stats.map(st => (
                   <li key={st.label} className="grid grid-cols-[80px_1fr_28px] items-center gap-3 text-xs">
                     <span className="text-slate-300 uppercase tracking-wider">{st.label}</span>
-                    <span className="xp-track !h-2"><motion.span className="xp-fill block" style={{ background: 'repeating-linear-gradient(90deg,#22d3ee 0 8px,#0891b2 8px 10px)' }} initial={{ width: 0 }} whileInView={{ width: `${st.value}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} /></span>
-                    <span className="pixel text-[8px] text-cyan-300">{st.value}</span>
+                    <span className="xp-track h-2!"><motion.span className="xp-fill block" style={{ background: 'repeating-linear-gradient(90deg,#22d3ee 0 8px,#0891b2 8px 10px)' }} initial={{ width: 0 }} whileInView={{ width: `${st.value}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} /></span>
+                    <span className="pixel text-[8px] leading-4 text-cyan-300">{st.value}</span>
                   </li>
                 ))}
               </ul>

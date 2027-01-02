@@ -31,7 +31,7 @@ export function SectionHead({ label, title, sub }: { label: string; title: React
   return (
     <Reveal className="mb-14 max-w-2xl">
       <p className="section-label mb-4">/ {label}</p>
-      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.05]">{title}</h2>
+      <h2 className="text-4xl md:text-5xl md:leading-none font-semibold tracking-tight leading-[1.05]">{title}</h2>
       {sub && <p className="mt-4 text-lg text-slate-400 leading-relaxed">{sub}</p>}
     </Reveal>
   );

@@ -10,9 +10,9 @@ const ALL = skills.flatMap(s => s.items);
 function Row({ items, reverse }: { items: string[]; reverse?: boolean }) {
   const doubled = [...items, ...items];
   return (
-    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+    <div className="overflow-hidden mask-[linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
       <div className="marquee" style={reverse ? { animationDirection: 'reverse', animationDuration: '55s' } : undefined}>
-        {doubled.map((t, i) => <span key={i} className="chip !text-sm !px-4 !py-2 whitespace-nowrap" aria-hidden={i >= items.length}>{t}</span>)}
+        {doubled.map((t, i) => <span key={i} className="chip text-sm! px-4! py-2! whitespace-nowrap" aria-hidden={i >= items.length}>{t}</span>)}
       </div>
     </div>
   );
@@ -22,7 +22,7 @@ export default function Skills() {
   const { game } = useGame();
   const half = Math.ceil(ALL.length / 2);
   return (
-    <section id="skills" className="relative py-28 bg-surface-1/60 border-y border-white/[0.05]">
+    <section id="skills" className="relative py-28 bg-surface-1/60 border-y border-white/5">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHead label={game ? 'skill tree' : 'skills'} title={game ? <>Attributes &amp; <span className="gradient-text">inventory</span>.</> : <>The <span className="gradient-text">toolbox</span>, grouped by what it does.</>} sub="Production experience in Java and Python; Go and Rust through side projects that run every trading day." />
       </div>
@@ -38,7 +38,7 @@ export default function Skills() {
               <li key={k.name} className="grid grid-cols-[130px_1fr_34px] items-center gap-3 text-sm">
                 <span className="text-slate-200">{k.name}</span>
                 <span className="xp-track"><motion.span className="xp-fill block" initial={{ width: 0 }} whileInView={{ width: `${k.lv}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: 'easeOut' }} /></span>
-                <span className="pixel text-[9px] text-lime-400">{k.lv}</span>
+                <span className="pixel text-[9px] leading-5 text-lime-400">{k.lv}</span>
               </li>
             ))}
           </ul>

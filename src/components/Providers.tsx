@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useCallback, useSyncExternalStore, type ReactNode } from 'react';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'motion/react';
 import CommandPalette from './CommandPalette';
@@ -18,16 +18,20 @@ export function scrollToId(id: string) {
   else el.scrollIntoView({ behavior: 'smooth' });
 }
 
+// The theme lives on <html>, where a script in the layout sets it before React starts.
+function watchTheme(changed: () => void) {
+  const watcher = new MutationObserver(changed);
+  watcher.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  return () => watcher.disconnect();
+}
+const isGame = () => document.documentElement.dataset.theme === 'game';
+
 export default function Providers({ children }: { children: ReactNode }) {
-  const [game, setGame] = useState(false);
-  useEffect(() => { setGame(document.documentElement.dataset.theme === 'game'); }, []);
+  const game = useSyncExternalStore(watchTheme, isGame, () => false);
   const toggle = useCallback(() => {
-    setGame(g => {
-      const n = !g;
-      document.documentElement.dataset.theme = n ? 'game' : 'default';
-      try { localStorage.setItem('theme', n ? 'game' : 'default'); } catch {}
-      return n;
-    });
+    const next = isGame() ? 'default' : 'game';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
   }, []);
   useEffect(() => {
     const o = () => toggle();
@@ -50,7 +54,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
   return (
     <ThemeCtx.Provider value={{ game, toggle }}>
-      <motion.div aria-hidden style={{ scaleX }} className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[70] bg-gradient-to-r from-lime-400 via-sky-400 to-violet-400" />
+      <motion.div aria-hidden style={{ scaleX }} className="fixed top-0 left-0 right-0 h-[2px] origin-left z-70 bg-linear-to-r/srgb from-lime-400 via-sky-400 to-violet-400" />
       <CommandPalette />
       {children}
     </ThemeCtx.Provider>
